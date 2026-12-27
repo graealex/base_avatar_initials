@@ -8,7 +8,11 @@ For a company the legal form is left out and the first two words count: "ZF Frie
 "L&P Automotive Europe Headquarters GmbH" is "LP", "Liebherr-Hydraulikbagger GmbH" is "LH". A company is a
 contact with a VAT number, which is how Odoo 20 defines it, or one whose name ends in a legal form.
 
-Nothing to configure. Addresses keep their symbols, and pictures that were uploaded are not touched. The
+Odoo shows a fixed symbol for every address type other than "Contact". A contact of the type "Other" that has a name
+of its own, usually a person, gets its initials as well. Invoice and delivery addresses and unnamed addresses keep
+their symbols.
+
+Nothing to configure. Pictures that were uploaded are not touched. The
 single-letter pictures that Odoo stored for existing users are replaced when the module is installed, and
 put back when it is uninstalled.
 

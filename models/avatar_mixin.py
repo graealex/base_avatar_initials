@@ -101,6 +101,22 @@ def _legal_form(word):
 class ResPartner(models.Model):
     _inherit = "res.partner"
 
+    def _compute_avatar(self, avatar_field, image_field):
+        """Odoo only generates an avatar for the address type "Contact" and shows a fixed
+        icon for every other type. A contact of the type "Other" that carries a name of
+        its own is a person (or a department) like any contact and gets its initials;
+        invoice and delivery addresses and unnamed addresses keep Odoo's icons."""
+        named_other = self.filtered(
+            lambda partner: partner.type == "other"
+            and partner.id
+            and partner.name
+            and not partner[image_field]
+            and not any(not user.share for user in partner.user_ids)
+        )
+        super(ResPartner, self - named_other)._compute_avatar(avatar_field, image_field)
+        for partner in named_other:
+            partner[avatar_field] = partner._avatar_generate_svg()
+
     def _avatar_is_company_name(self):
         """Odoo 20 only calls a contact a company when it has a VAT number; a
         name that ends in a legal form is treated as a company here as well."""

@@ -102,3 +102,16 @@ class TestAvatarInitials(TransactionCase):
         # what the uninstall hook does
         Mixin.with_context(avatar_single_initial=True)._avatar_regenerate_stored()
         self.assertEqual(self._letters(old, "image_1920"), "S")
+
+    def test_named_contact_of_type_other(self):
+        company = self._contact("Beispiel Technik GmbH", is_company=True)
+        person = self.env["res.partner"].create({"name": "Michael Gorissen", "type": "other", "parent_id": company.id})
+        self.assertEqual(self._letters(person), "MG")
+        person.image_1920 = BinaryBytes(PNG)
+        self.assertFalse(person.avatar_128.content.startswith(b"<?xml"))
+
+    def test_addresses_keep_the_icons_of_odoo(self):
+        company = self._contact("Beispiel Technik GmbH", is_company=True)
+        for vals in ({"type": "other"}, {"type": "invoice", "name": "Postfach 12"}, {"type": "delivery", "name": "Tor 2"}):
+            address = self.env["res.partner"].create(dict(vals, parent_id=company.id))
+            self.assertFalse(address.avatar_128.content.startswith(b"<?xml"), vals)

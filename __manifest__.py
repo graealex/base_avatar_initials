@@ -1,7 +1,7 @@
 {
     "name": "Two Initials on Generated Avatars",
     "summary": "Contacts and users without a picture show two initials instead of a single letter",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "category": "Hidden/Tools",
     "author": "Milano Medien GmbH",
     "license": "LGPL-3",
