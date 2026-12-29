@@ -12,6 +12,9 @@ Odoo shows a fixed symbol for every address type other than "Contact". A contact
 of its own, usually a person, gets its initials as well. Invoice and delivery addresses and unnamed addresses keep
 their symbols.
 
+Dark mode puts a white background behind every picture. At the rounded corners of a dark avatar it showed through
+as light dots. The module takes them away, also around dark photos.
+
 Nothing to configure. Pictures that were uploaded are not touched. The
 single-letter pictures that Odoo stored for existing users are replaced when the module is installed, and
 put back when it is uninstalled.

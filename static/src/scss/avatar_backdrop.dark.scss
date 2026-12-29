@@ -1,0 +1,27 @@
+// Dark mode puts a white background behind every picture, so that pictures with
+// transparent parts stay readable. At a rounded corner this white shows through the
+// half-covered pixels of the picture's own edge: light dots at the corners of a dark
+// avatar. The white area keeps its size here and gets rounder corners than the
+// picture, so it ends before the picture's edge does.
+.o_field_image > div > img,
+.o_field_widget[class*="_image"] img,
+.o_avatar img,
+img.o_avatar,
+img.o-mail-Message-avatar:not([src*="email_icon.png"]):not([data-src*="email_icon.png"]) {
+    &.rounded, &.rounded-3, &.rounded-circle {
+        background-color: transparent;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+    }
+    &.rounded {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='8' fill='%23fff'/%3E%3C/svg%3E");
+    }
+    &.rounded-3 {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='12' fill='%23fff'/%3E%3C/svg%3E");
+    }
+    &.rounded-circle {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='50%25' fill='%23fff'/%3E%3C/svg%3E");
+        background-size: calc(100% - 2px) calc(100% - 2px);
+    }
+}
